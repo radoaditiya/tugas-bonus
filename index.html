@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tugas resume 9 Rado Aditiya</title>
+
+<style>
+
+  h3{
+  margin-top:15px;
+  color:#05fa2a;
+}
+
+ul{
+  margin-left:20px;
+  line-height:1.6;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background:#010000;
+  overflow-x:hidden;
+  color:white;
+}
+
+.foto-bawah img{
+  width:300px;
+  border-radius:15px;
+  margin-top:20px;
+}
+
+
+/* tombol */
+button{
+    padding:12px 25px;
+    font-size:24px;
+    border:none;
+    border-radius:8px;
+    background:#02fb17;
+    color:rgb(7, 7, 7);
+    cursor:pointer;
+}
+
+/* background popup */
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(9, 9, 9, 0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+/* isi popup */
+.popup-content{
+    background:rgb(255, 255, 255);
+    color:black;
+    padding:10px;
+    width:550px;
+    border-radius:20px;
+    text-align:center;
+    animation:muncul 0.3s ease;
+}
+
+/* animasi */
+@keyframes muncul{
+    from{
+        transform:scale(0.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* tombol close */
+.close{
+    float:right;
+    font-size:20px;
+    cursor:pointer;
+}
+/* LOADER */
+#loader{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:#0f2027;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.loader-circle{
+  width:80px;
+  height:80px;
+  border:6px solid #030303;
+  border-top:6px solid #f3f5f3;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  100%{transform:rotate(360deg);}
+}
+
+/* PARTICLE BACKGROUND */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+header h1{
+  font-size:45px;
+}
+
+.cursor{
+  display:inline-block;
+  width:3px;
+  background:rgb(242, 243, 242);
+  animation:blink 0.8s infinite;
+}
+
+@keyframes blink{
+  50%{opacity:0;}
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px;
+  backdrop-filter:blur(10px);
+  background:rgb(6, 0, 0);
+  text-align:center;
+  z-index:1000;
+}
+
+nav a{
+  margin:0 15px;
+  color:rgb(3, 255, 61);
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#f6f7f2;
+}
+
+/* SECTION */
+section{
+  padding:100px 10%;
+  opacity:0;
+  transform:translateY(80px);
+  transition:1s;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* GLASS CARD */
+.card{
+  background:rgba(6, 6, 6, 0.95);
+  backdrop-filter:blur(15px);
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(11, 252, 2, 0.5);
+  margin-bottom:30px;
+  transition:0.5s;
+  transform-style:preserve-3d;
+}
+
+.card:hover{
+  transform:rotateY(8deg) rotateX(5deg) scale(1.05);
+}
+
+/* CODE */
+pre{
+  background:#0b0b0b;
+  padding:20px;
+  border-radius:15px;
+  overflow-x:auto;
+  color:#fafafa;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+  <div class="loader-circle"></div>
+</div>
+
+<canvas id="particles"></canvas>
+
+<nav>
+  <a href="#SOAL">soal</a>
+  <a href="#foto">foto</a>
+</nav>
+
+<header>
+  <h1 id="typing"></h1><span class="cursor"></span>
+  <p>Nama: Rado Aditiya</p> 
+    <div>
+      </div>
+      <p>Nim: 251410012 </p>
+</header>
+
+<section id="SOAL">
+  <div class="card">
+    <h2>soal 1 : konflik nama antar extensions</h2>
+    <div>perhatikan kode berikut.</div>
+    <pre><code>
+     extension StringNumber on String {
+  int toInt() {
+    return int.parse(this);
+  }
+}
+
+extension StringDouble on String {
+  double toInt() {  // ← perhatikan nama method sama, return type beda
+    return double.parse(this);
+  }
+}
+
+void main() {
+  String angka = '123';
+  print(angka.toInt());
+}
+    </code></pre>
+    <h2>pertanyaan</h2>
+    <div>Apa yang terjadi saat kode dijalankan? Jelaskan penyebabnya dan berikan solusi agar kedua extension dapat digunakan tanpa konflik.</div>
+
+    <h2>Jawaban :</h2>
+    <div>ketika kode dijalankan maka akan terjadi error compile-time (ambiguous extension member access).</div>
+    <h2>Penyebab</h2>
+    <div>Dart bingung menentukan method toInt() mana yang harus digunakan karena:</div>
+<li>1. Kedua extension diterapkan pada tipe yang sama (String)</li>
+<li>2. Nama method sama (toInt)</li>
+<li>3. Tidak ada cara bagi compiler untuk memilih salah satunya</li>
+<div>Walaupun return type berbeda (int dan double), Dart tidak menggunakan return type untuk membedakan method.</div>
+  <h2>Solusi : Gunakan Extension Override</h2>
+  <div>Kita bisa memilih extension secara eksplisit:</div>
+    <pre><code>
+  extension StringNumber on String {
+  int toInt() {
+    return int.parse(this);
+  }
+}
+
+extension StringDouble on String {
+  double toInt() {
+    return double.parse(this);
+  }
+}
+
+void main() {
+  String angka = '123';
+
+  print(StringNumber(angka).toInt()); // 123
+  print(StringDouble(angka).toInt()); // 123.0
+}
+    </code></pre>
+    
+    <button onclick="bukaApp('popup1')">Run Code</button>
+    <div id="popup1" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup1')">✖</span>
+    <iframe src="https://dartpad.dev/embed-inline.html?id=e743112ba3d669e6c7c30666efe9da77&run=true"
+    width="100%" 
+    height="400"
+    loading="lazy">
+  </iframe>
+  </div>
+  </div>
+</section>
+
+<section id="soal 2">
+  <div class="card">
+    <h2>soal 2 :  Extension Method Tidak Bisa Mengakses Member Private</h2>
+    <div>Diberikan class berikut:</div>
+    <pre><code>
+     class Counter {
+  int _value = 0;  // private
+
+  void increment() {
+    _value++;
+  }
+}
+
+extension CounterStats on Counter {
+  int getValue() {
+    return _value;  // ← baris ini bermasalah
+  }
+}
+
+void main() {
+  var c = Counter();
+  c.increment();
+  print(c.getValue());
+}
+    </code></pre>
+    <h2>Pertanyaan</h2>
+    <div>Jelaskan mengapa kode di atas gagal dikompilasi. Bagaimana cara memperbaikinya tanpa mengubah akses modifier _value menjadi publik?</div>
+    <h2>Jawaban :</h2>
+    <div>karena Variabel _value adalah private member karena diawali underscore (_).</div>
+
+<div>Di Dart, member private hanya bisa diakses:
+
+dalam library/file yang sama</div>
+
+<div>Extension dianggap berada di luar class asli, sehingga tidak memiliki akses langsung ke member private tersebut.</div>
+
+<div>Akibatnya, baris berikut error:</div>
+    <pre><code>
+      return _value;
+</code></pre>
+<h2>cara memperbaikinya</h2>
+<div>Solusi: Tambahkan Getter Publik di Class</div>
+<li>anpa mengubah _value menjadi publik, kita dapat membuat getter:</li>
+<pre><code>
+ class Counter {
+  int _value = 0;
+
+  void increment() {
+    _value++;
+  }
+
+  int get value => _value;
+}
+
+extension CounterStats on Counter {
+  int getValue() {
+    return value;
+  }
+}
+
+void main() {
+  var c = Counter();
+
+  c.increment();
+
+  print(c.getValue());
+}
+    </code></pre>
+    <button onclick="bukaApp('popup2')">Run Code</button>
+
+<div id="popup2" class="popup">
+  <div class="popup-content">
+
+    <span class="close" onclick="tutupApp('popup2')">✖</span>
+
+    <iframe 
+      src="https://dartpad.dev/embed-inline.html?id=a1c6c4c8396d94844392dd1d5010a00e&run=true"
+      width="100%"
+      height="400"
+      loading="lazy">
+    </iframe>
+
+  </div>
+</div>
+</section>
+
+<section id="foto">
+  <div class="card">
+    <h2>foto bukti sudah subscribe.</h2>
+
+    <div class="foto-bawah">
+      <img src="foto_bukti.png" alt="foto bukti subscribe">
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Tugas OOP Dart
+</footer>
+
+
+
+<script>
+// LOADER
+document.addEventListener("DOMContentLoaded", function(){
+  document.getElementById("loader").style.display = "none";
+});
+
+// TYPING EFFECT
+const text="tugas bonus";
+let i=0;
+function typing(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typing,50);
+  }
+}
+typing();
+
+// SCROLL REVEAL
+window.addEventListener("scroll",()=>{
+  document.querySelectorAll("section").forEach(sec=>{
+    if(sec.getBoundingClientRect().top < window.innerHeight-100){
+      sec.classList.add("show");
+    }
+  });
+});
+
+
+
+// PARTICLE BACKGROUND
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<30;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*3+1,
+    dx:Math.random()-0.5,
+    dy:Math.random()-0.5
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#00ff00";
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+    p.x+=p.dx;
+    p.y+=p.dy;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener("resize", ()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+function bukaApp(id){
+document.getElementById(id).style.display="flex";
+}
+
+function tutupApp(id){
+document.getElementById(id).style.display="none";
+}
+
+window.onclick = function(event) {
+  document.querySelectorAll(".popup").forEach(popup=>{
+    if(event.target == popup){
+      popup.style.display="none";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
